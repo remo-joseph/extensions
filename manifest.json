@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Import Wizard",
+  "version": "1.4.0",
+  "description": "Convert your own resources to interactive and engaging Wayground activities",
+  "action": {
+    "default_icon": {
+      "16": "e2w-icon.png",
+      "48": "e2w-icon.png",
+      "128": "e2w-icon.png"
+    }
+  },
+  "icons": {
+    "16": "e2w-icon.png",
+    "48": "e2w-icon.png",
+    "128": "e2w-icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chat.openai.com/*", "https://chatgpt.com/*"],
+      "js": ["chatgpt-content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["wg-logo.svg", "wg-logo-dark.png", "wg-icon.png", "wg-icon-bars.png", "popup.html", "welcome.html", "welcome.js", "popup.js", "Readability.js", "wg-loader-pink.json"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "permissions": [
+    "scripting",
+    "tabs",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://wayground.com/*",
+    "https://www.wayground.com/*",
+    "https://www.youtube.com/*",
+    "https://youtube.com/*",
+    "https://edpuzzle.com/*",
+    "https://*.edpuzzle.com/*",
+    "https://docs.google.com/*",
+    "https://forms.google.com/*",
+    "https://www.googleapis.com/*",
+    "https://slides.googleapis.com/*",
+    "https://chat.openai.com/*",
+    "https://chatgpt.com/*"
+  ],
+  "optional_host_permissions": [
+    "*://*/*.pdf",
+    "*://*/*.PDF"
+  ]
+}

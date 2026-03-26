@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Config files with secrets
+config.js
+
+# Test environment files
+test/.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# Chrome extension packaging
+*.crx
+*.pem
+*.zip
+
+# Temporary files
+tmp/
+temp/
+
+# TODO files
+TODO/
